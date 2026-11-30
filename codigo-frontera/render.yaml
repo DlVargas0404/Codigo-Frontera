@@ -1,0 +1,22 @@
+# Despliegue en Render (https://render.com) como servicio web de Node.
+# En Render: New > Blueprint > elegir este repositorio. Luego, en Environment,
+# escribir la contraseña de CF_ADMIN_CLAVE (mínimo 10 caracteres).
+services:
+  - type: web
+    name: codigo-frontera
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/estado
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: CF_ADMIN_USUARIO
+        value: admin
+      - key: CF_ADMIN_NOMBRE
+        value: Danny Lizka Vargas Rico
+      - key: CF_ADMIN_CLAVE
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
